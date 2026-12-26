@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bag It: descarga video, audio e imágenes en Windows</title>
+<link rel="icon" href="icono.ico">
+<style>
+:root{color-scheme:light dark;--fondo:#f6f4fc;--texto:#120e24;--suave:#625c72;--caja:#fff;--borde:#b8a2ef;--marca:#6d28d9}
+@media(prefers-color-scheme:dark){:root{--fondo:#0d0b15;--texto:#f5f2ff;--suave:#a09bb0;--caja:#1a142b;--borde:#3d2f58;--marca:#7c3aed}}
+body{margin:0;background:var(--fondo);color:var(--texto);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+main{max-width:40rem;margin:auto;padding:3rem 1.25rem}
+h1{font-size:clamp(2.5rem,9vw,4rem);line-height:1.05;margin:0 0 .5rem}
+h2{font-size:1.25rem;margin:2.5rem 0 .5rem}
+.boton{display:inline-block;background:var(--marca);color:#fff;padding:.8rem 1.6rem;border-radius:.5rem;font-weight:600;text-decoration:none}
+.boton:not([href]){opacity:.5}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--borde);outline-offset:3px}
+code{display:block;background:var(--caja);border:1px solid var(--borde);border-radius:.4rem;padding:.6rem;overflow-wrap:anywhere;font-size:.85rem}
+small,.suave{color:var(--suave)}
+</style>
+</head>
+<body>
+<main>
+<h1>Bag It</h1>
+<p>Descarga video, audio e imágenes en tu PC con Windows 11 y revisa cada archivo antes de conservarlo.</p>
+<p><a class="boton" id="descarga">Descargar para Windows</a></p>
+<p class="suave" id="detalle">Todavía no hay una descarga publicada.</p>
+<p>Úsalo solo con contenido propio, libre o con permiso de su titular. No elude DRM.</p>
+
+<h2>Comprueba el archivo</h2>
+<p>Antes de abrirlo, ejecuta esto en CMD, dentro de la carpeta donde lo guardaste:</p>
+<code id="orden">certutil -hashfile BagIt.exe SHA256</code>
+<p>El resultado debe ser igual a este SHA-256:</p>
+<code id="huella">Sin publicar</code>
+
+<h2>Si Windows muestra «Windows protegió su PC»</h2>
+<p>SmartScreen avisa porque el instalador no tiene firma de un editor reconocido y aún lo ha descargado poca gente. El aviso no dice si el archivo es bueno o malo.</p>
+<ol>
+<li>Comprueba que el SHA-256 coincide. Si no coincide, borra el archivo.</li>
+<li>Pulsa «Más información».</li>
+<li>Pulsa «Ejecutar de todas formas».</li>
+</ol>
+<p class="suave">Si no aparece ese botón, puede que Smart App Control o las normas de tu equipo lo bloqueen. No desactives tu protección solo por instalar Bag It.</p>
+
+<h2>Ayuda</h2>
+<details><summary>La primera descarga tarda mucho</summary>
+<p>Puede tardar uno o dos minutos. Las siguientes son más rápidas.</p></details>
+<details><summary>Uso una VPN y algo falla</summary>
+<p>Una VPN puede cortar la descarga de actualizaciones o hacer que YouTube pida verificación. Con la app ya abierta, apaga la VPN y vuelve a intentarlo. Si la app dice «Sin conexión», en algunas redes pasa lo contrario y hace falta la VPN.</p></details>
+
+<h2>Cambios de esta versión</h2>
+<ul id="cambios"></ul>
+<p><small>Bag It incluye programas de terceros con sus propias licencias, entre ellos FFmpeg (GPLv3): <a href="https://www.gyan.dev/ffmpeg/builds/">compilaciones</a> y <a href="https://ffmpeg.org/download.html">código fuente</a>.</small></p>
+</main>
+<script>
+const id = n => document.getElementById(n);
+fetch("version.json", {cache: "no-store"}).then(r => r.json()).then(v => {
+  id("huella").textContent = v.sha256;
+  id("cambios").replaceChildren(...v.cambios.map(c => Object.assign(document.createElement("li"), {textContent: c})));
+  if (String(v.url).startsWith("https://")) {
+    id("descarga").href = v.url;
+    id("detalle").textContent = `Versión ${v.version} del ${v.fecha}, ${Math.round(v.bytes / 1048576)} MB.`;
+  }
+}).catch(() => {});
+</script>
+</body>
+</html>

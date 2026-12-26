@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "fecha": "2026-12-25",
+  "url": "https://drive.google.com/file/d/10v17SwnSntGUaMAfqoKRmQwXSzqZJ2wT/view",
+  "sha256": "72c4b88634500750e53c224ad8fddaad672405621de737a4d78ba77770f41993",
+  "bytes": 230125831,
+  "cambios": [
+    "gallery-dl funciona como programa aparte.",
+    "Se quitó la librería mutagen.",
+    "Instalador y avisos de licencias actualizados.",
+    "Correcciones de seguridad en cuentas y actualizaciones.",
+    "Se avisa cuando una galería queda incompleta.",
+    "Solo se abre una ventana de Bag It."
+  ]
+}
