@@ -1,15 +1,13 @@
 {
-  "version": "1.0.0",
-  "fecha": "2026-12-25",
+  "version": "1.0.1",
+  "fecha": "2026-12-26",
   "url": "https://drive.google.com/file/d/10v17SwnSntGUaMAfqoKRmQwXSzqZJ2wT/view",
-  "sha256": "72c4b88634500750e53c224ad8fddaad672405621de737a4d78ba77770f41993",
-  "bytes": 230125831,
+  "url_portable": "https://drive.google.com/file/d/17o-_P35sgAq8JTj0G8zo5g3ytw4zmsHy/view?usp=sharing",
+  "sha256": "38f592bddfa62ee0a49a8ce73efca1f5113da15b2d120cac10620cfba484a836",
+  "bytes": 230129781,
   "cambios": [
-    "gallery-dl funciona como programa aparte.",
-    "Se quitó la librería mutagen.",
-    "Instalador y avisos de licencias actualizados.",
-    "Correcciones de seguridad en cuentas y actualizaciones.",
-    "Se avisa cuando una galería queda incompleta.",
-    "Solo se abre una ventana de Bag It."
+    "El historial ya no necesita cuenta.",
+    "Crear cuenta solo pide usuario y contraseña.",
+    "Nueva versión portable."
   ]
 }

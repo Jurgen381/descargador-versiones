@@ -16,7 +16,10 @@ h2{font-size:1.25rem;margin:2.5rem 0 .5rem}
 .boton:not([href]){opacity:.5}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--borde);outline-offset:3px}
 code{display:block;background:var(--caja);border:1px solid var(--borde);border-radius:.4rem;padding:.6rem;overflow-wrap:anywhere;font-size:.85rem}
-small,.suave{color:var(--suave)}
+small,.suave,.nota{color:var(--suave)}
+.nota{font-size:.8rem;margin:1.5rem 0 .4rem}
+.nota~code{font-size:.75rem}
+a{color:inherit}
 </style>
 </head>
 <body>
@@ -24,19 +27,14 @@ small,.suave{color:var(--suave)}
 <h1>Bag It</h1>
 <p>Descarga video, audio e imágenes en tu PC con Windows 11 y revisa cada archivo antes de conservarlo.</p>
 <p><a class="boton" id="descarga">Descargar para Windows</a></p>
+<p id="portable" hidden><a>Versión portable (.zip, sin instalar)</a></p>
 <p class="suave" id="detalle">Todavía no hay una descarga publicada.</p>
 <p>Úsalo solo con contenido propio, libre o con permiso de su titular. No elude DRM.</p>
-
-<h2>Comprueba el archivo</h2>
-<p>Antes de abrirlo, ejecuta esto en CMD, dentro de la carpeta donde lo guardaste:</p>
-<code id="orden">certutil -hashfile BagIt.exe SHA256</code>
-<p>El resultado debe ser igual a este SHA-256:</p>
-<code id="huella">Sin publicar</code>
+<p><a href="https://github.com/Jurgen381/descargador-versiones">Repositorio en GitHub</a></p>
 
 <h2>Si Windows muestra «Windows protegió su PC»</h2>
 <p>SmartScreen avisa porque el instalador no tiene firma de un editor reconocido y aún lo ha descargado poca gente. El aviso no dice si el archivo es bueno o malo.</p>
 <ol>
-<li>Comprueba que el SHA-256 coincide. Si no coincide, borra el archivo.</li>
 <li>Pulsa «Más información».</li>
 <li>Pulsa «Ejecutar de todas formas».</li>
 </ol>
@@ -50,6 +48,11 @@ small,.suave{color:var(--suave)}
 
 <h2>Cambios de esta versión</h2>
 <ul id="cambios"></ul>
+<p class="nota">Si quieres comprobar que la app es la oficial, pega este código en el CMD de tu PC (con el archivo en Descargas):</p>
+<code id="orden">certutil -hashfile "%USERPROFILE%\Downloads\BagIt.exe" SHA256</code>
+<p class="nota">Si aparece este otro código, está bien:</p>
+<code id="huella">Sin publicar</code>
+
 <p><small>Bag It incluye programas de terceros con sus propias licencias, entre ellos FFmpeg (GPLv3): <a href="https://www.gyan.dev/ffmpeg/builds/">compilaciones</a> y <a href="https://ffmpeg.org/download.html">código fuente</a>.</small></p>
 </main>
 <script>
@@ -57,6 +60,10 @@ const id = n => document.getElementById(n);
 fetch("version.json", {cache: "no-store"}).then(r => r.json()).then(v => {
   id("huella").textContent = v.sha256;
   id("cambios").replaceChildren(...v.cambios.map(c => Object.assign(document.createElement("li"), {textContent: c})));
+  if (String(v.url_portable).startsWith("https://")) {
+    id("portable").hidden = false;
+    id("portable").firstChild.href = v.url_portable;
+  }
   if (String(v.url).startsWith("https://")) {
     id("descarga").href = v.url;
     id("detalle").textContent = `Versión ${v.version} del ${v.fecha}, ${Math.round(v.bytes / 1048576)} MB.`;
